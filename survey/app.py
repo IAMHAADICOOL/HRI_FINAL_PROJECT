@@ -137,6 +137,8 @@ def clip():
         next_page = redirect(url_for("final_questions"))
         return next_page
 
+    if "clip_start" not in session:
+        session["clip_start"] = time.time()
     clip_name = session["order"][position]
     with_attention = position == session["attention_position"]
     message = ""
@@ -170,8 +172,6 @@ def clip():
             return next_page
         message = "Please answer every question."
 
-    if "clip_start" not in session:
-        session["clip_start"] = time.time()
     title = "Clip " + str(position + 1) + " of " + str(len(CLIP_NAMES))
     page = show_clip_page(title, message, with_attention, str(position))
     return page

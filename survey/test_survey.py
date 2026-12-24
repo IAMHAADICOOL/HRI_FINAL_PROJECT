@@ -41,6 +41,10 @@ def play_participant():
     answers = {"emotion": "happy", "valence": "7", "arousal": "8", "confidence": "5"}
     client.post("/practice", data=answers)
 
+    # Sending an incomplete answer without opening the page must not crash
+    response = client.post("/clip", data={"clip_token": "0"})
+    assert response.status_code == 200
+
     saw_attention = 0
     for position in range(10):
         page = client.get("/clip").get_data(as_text=True)
