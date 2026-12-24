@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>How does this robot feel?</h1>
+<p>In this study you watch short videos of a simulated robot and tell us which emotion you see.
+It is part of a student project at FER, University of Zagreb, and takes about 12 minutes.</p>
+<ul>
+  <li>You watch 1 practice clip and 10 clips of 8 seconds each. They have no sound.</li>
+  <li>There are no right or wrong answers. We want your first impression.</li>
+  <li>Your answers are anonymous. We store your answers, your age and how long you take, but no name, e-mail or IP address.</li>
+  <li>Taking part is voluntary. You can stop at any time by closing this page.</li>
+</ul>
+{% if message %}<p class="message">{{ message }}</p>{% endif %}
+<form method="post">
+  <label class="tick"><input type="checkbox" name="consent" value="yes">
+    I am at least 18 years old, I have read the information above and I agree to take part.</label>
+  <button type="submit">Start</button>
+</form>
+{% endblock %}

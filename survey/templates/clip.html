@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if clip_token == "practice" %}
+<p>This clip is only for practice. Your answers here are not saved.</p>
+{% endif %}
+<video src="{{ url_for('video', token=clip_token) }}" autoplay muted playsinline controls></video>
+{% if message %}<p class="message">{{ message }}</p>{% endif %}
+<form method="post">
+  <input type="hidden" name="clip_token" value="{{ clip_token }}">
+  <fieldset>
+    <legend>Which emotion fits the robot best?</legend>
+    <div class="options">
+      {% for emotion in emotions %}
+      <label><input type="radio" name="emotion" value="{{ emotion }}" required> {{ emotion }}</label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  {% for name, question, low_text, high_text, has_pictures in scales %}
+  <fieldset>
+    <legend>{{ question }}</legend>
+    <div class="scale">
+      {% for number in range(1, 10) %}
+      <label>
+        {% if has_pictures %}
+        <img src="{{ url_for('static', filename='sam/' ~ name ~ '-' ~ number ~ '.svg') }}" alt="">
+        {% endif %}
+        <input type="radio" name="{{ name }}" value="{{ number }}" required><span>{{ number }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <div class="ends"><span>{{ low_text }}</span><span>{{ high_text }}</span></div>
+  </fieldset>
+  {% endfor %}
+  {% if with_attention %}
+  <fieldset>
+    <legend>{{ attention_question }}</legend>
+    <div class="options">
+      {% for option in attention_options %}
+      <label><input type="radio" name="attention" value="{{ option }}" required> {{ option }}</label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  {% endif %}
+  <button type="submit">Next</button>
+</form>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Last questions</h1>
+<p>Think of the robot in all the clips together. Where would you place it between these words?</p>
+{% if message %}<p class="message">{{ message }}</p>{% endif %}
+<form method="post">
+  {% for name, low_word, high_word in items %}
+  <fieldset class="pair">
+    <legend class="hidden">{{ low_word }} or {{ high_word }}</legend>
+    <span class="low">{{ low_word }}</span>
+    <div class="scale">
+      {% for number in range(1, 6) %}
+      <label><input type="radio" name="{{ name }}" value="{{ number }}" required><span>{{ number }}</span></label>
+      {% endfor %}
+    </div>
+    <span class="high">{{ high_word }}</span>
+  </fieldset>
+  {% endfor %}
+  <fieldset>
+    <legend>How well did you know the robot BB-8 before this study?</legend>
+    <div class="scale">
+      {% for number in range(1, 6) %}
+      <label><input type="radio" name="familiarity" value="{{ number }}" required><span>{{ number }}</span></label>
+      {% endfor %}
+    </div>
+    <div class="ends"><span>not at all</span><span>very well</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>How old are you?</legend>
+    <input type="number" name="age" min="18" max="120" required>
+  </fieldset>
+  <button type="submit">Finish</button>
+</form>
+{% endblock %}

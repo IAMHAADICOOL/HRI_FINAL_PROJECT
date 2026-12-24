@@ -1,0 +1,60 @@
+#VRML_SIM R2027a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/robots/sphero/bb8/protos/BB-8.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/appearances/protos/Parquetry.proto"
+
+WorldInfo {
+  info [
+    "BB-8 emotion clips. The camera, floor, light and start pose are the same for every clip."
+  ]
+  title "Can a Faceless Robot Show How It Feels?"
+  basicTimeStep 8
+  defaultDamping Damping {
+    linear 0.5
+    angular 0.95
+  }
+  contactProperties [
+    ContactProperties {
+      material1 "bb-8"
+      coulombFriction [
+        3
+      ]
+      bounce 0
+    }
+  ]
+}
+Viewpoint {
+  fieldOfView 0.75
+  orientation -0.1045 0 0.9945 3.14159
+  position 4.4 0 1.0
+}
+Background {
+  skyColor [
+    0.78 0.84 0.88
+  ]
+  luminosity 0.8
+}
+DirectionalLight {
+  ambientIntensity 0.4
+  direction -0.5 0.4 -1
+  intensity 2.2
+  castShadows TRUE
+}
+Floor {
+  size 40 40
+  tileSize 1 1
+  appearance Parquetry {
+    type "chequered"
+  }
+}
+DEF BB8 BB-8 {
+  translation 0 0 0
+  rotation 0 0 1 0
+  controller "bb8_emotion"
+  supervisor TRUE
+  bodyMass 1
+  headMass 0.3
+  weightMass 10
+  maxVelocity 30
+}

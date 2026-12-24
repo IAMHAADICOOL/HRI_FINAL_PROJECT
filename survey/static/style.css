@@ -1,0 +1,22 @@
+body { margin: 0; background: #f2f5f6; color: #17323a; font: 17px/1.5 system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+h1 { font-size: 1.6rem; margin: 0 0 12px; }
+video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; }
+fieldset { border: 0; margin: 18px 0; padding: 14px 16px; background: #fff; border-radius: 6px; }
+legend { font-weight: 600; padding: 0; float: left; width: 100%; margin-bottom: 8px; }
+legend + * { clear: both; }
+.options { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.options label, .tick { cursor: pointer; padding: 6px 0; }
+.scale { display: flex; justify-content: space-between; }
+.scale label { display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 4px 6px; }
+.scale img { width: 100%; max-width: 72px; height: auto; }
+.scale label:has(img) { flex: 1; min-width: 0; padding: 4px 1px; }
+.ends { display: flex; justify-content: space-between; font-size: 0.85rem; color: #4d666d; }
+.pair { display: grid; grid-template-columns: 6.5em 1fr 6.5em; align-items: center; margin: 8px 0; padding: 6px 16px; }
+.pair .high { text-align: right; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.message { background: #fbe5e2; color: #8c1d13; padding: 10px 14px; border-radius: 6px; }
+.tick { display: block; margin: 16px 0; }
+input[type=radio], input[type=checkbox] { width: 20px; height: 20px; accent-color: #17595f; vertical-align: middle; }
+input[type=number] { font: inherit; padding: 8px; width: 6em; }
+button { font: inherit; font-weight: 600; color: #fff; background: #17595f; border: 0; border-radius: 6px; padding: 12px 32px; cursor: pointer; }

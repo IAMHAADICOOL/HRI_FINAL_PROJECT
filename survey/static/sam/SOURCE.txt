@@ -1,0 +1,1 @@
+Self-Assessment Manikin (Lang, 1980; Bradley and Lang, 1994). SVG versions from https://github.com/cwi-dis/self-assessment-manikins-svg, licence in the file LICENSE.

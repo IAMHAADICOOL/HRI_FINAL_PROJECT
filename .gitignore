@@ -1,0 +1,30 @@
+# Answers of participants: must NEVER be uploaded
+data/
+answers*.csv
+participants*.csv
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Files that Webots makes by itself
+.*.wbproj
+output/logs/*_webots.txt
+
+# Results of invented test data (analysis/analyse.py --test makes them again)
+output/results_test/
+
+# Old version of the slides
+Can a Faceless Robot Show How It Feels_.pptx
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+*~
+~$*
+.~lock.*
