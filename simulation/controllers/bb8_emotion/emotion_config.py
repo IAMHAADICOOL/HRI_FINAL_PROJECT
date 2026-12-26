@@ -60,7 +60,7 @@ CLIPS = {
     "angry_mild_test": {
         "speed_base": 0.9, "speed_wave": 0.0, "speed_frequency": 0.0, "speed_phase": 0,
         "burst_time": 0.45, "stop_time": 0.8, "max_acceleration": 2.5,
-        "direction": 0, "direction_wave": 45, "direction_frequency": 0.3125, "direction_phase": -84,
+        "direction": 0, "direction_wave": 45, "direction_frequency": 0.4, "direction_phase": -84,
         "loop_rate": 0.0, "max_turn_speed": 400,
         "head_angle": 0, "head_wave": 0, "head_frequency": 0.0,
         "noise_amount": 6, "noise_frequency": 6.0,
