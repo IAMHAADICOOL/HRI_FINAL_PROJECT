@@ -144,8 +144,12 @@ are normal Python and should also run on Windows and macOS, but we have not test
 ### Step 1: system tools
 
 ```bash
-sudo apt install ffmpeg xvfb python3-venv
+sudo apt update
+sudo apt install ffmpeg xvfb python3-venv libglu1-mesa libegl1 libopengl0 libxcb-util1 libxcb-xkb1 libxkbcommon-x11-0
 ```
+
+The `lib...` packages are needed by Webots. Without them it can stop with
+`error while loading shared libraries: libGLU.so.1`.
 
 ### Step 2: Webots
 
